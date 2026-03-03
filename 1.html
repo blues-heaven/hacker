@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Huang | Cyber Security Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace, sans-serif;
+        }
+
+        body {
+            background: url('https://wanx.alicdn.com/wanx/1764319545930545616/text_to_image_lite_v2/36603956a5ae482ca151b0e9e8d66ac4_0_visibleWatermark.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #0f0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 10, 5, 0.85);
+            z-index: -1;
+        }
+
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(0, 255, 0, 0.05) 50%, 
+                transparent 100%);
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 20px;
+        }
+
+        .profile-icon {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            background: rgba(0, 30, 10, 0.7);
+            border: 2px solid #0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 0, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-icon i {
+            font-size: 80px;
+            color: #0f0;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #0f0;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #0a0;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .terminal {
+            background: rgba(0, 15, 5, 0.8);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal::before {
+            content: 'TERMINAL';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 0.8rem;
+            color: #0a0;
+            opacity: 0.7;
+        }
+
+        .terminal-line {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .prompt {
+            color: #0f0;
+            margin-right: 10px;
+            min-width: 80px;
+        }
+
+        .command {
+            color: #fff;
+            flex: 1;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(0, 15, 5, 0.8);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            padding: 25px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 255, 0, 0.4);
+            border-color: #0ff;
+        }
+
+        .info-card h3 {
+            color: #0ff;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .info-card .label {
+            color: #0a0;
+            font-weight: bold;
+        }
+
+        .info-card .value {
+            color: #fff;
+        }
+
+        .skills {
+            margin-bottom: 40px;
+        }
+
+        .skills h2 {
+            color: #0ff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-bars {
+            display: grid;
+            gap: 20px;
+        }
+
+        .skill {
+            background: rgba(0, 15, 5, 0.8);
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #0f0;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .skill-name {
+            color: #0a0;
+            font-weight: bold;
+        }
+
+        .skill-value {
+            color: #fff;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: #0f0;
+            border-radius: 4px;
+            box-shadow: 0 0 10px #0f0;
+        }
+
+        .contact {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 15, 5, 0.8);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+
+        .contact h2 {
+            color: #0ff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .email-link {
+            display: inline-block;
+            color: #0f0;
+            font-size: 1.4rem;
+            text-decoration: none;
+            margin-top: 15px;
+            padding: 10px 25px;
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .email-link:hover {
+            background: rgba(0, 255, 0, 0.1);
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #0a0;
+            font-size: 0.9rem;
+            padding: 20px;
+        }
+
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #f0f;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #0ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); }
+            10% { clip: rect(48px, 9999px, 29px, 0); }
+            15% { clip: rect(42px, 9999px, 73px, 0); }
+            20% { clip: rect(63px, 9999px, 27px, 0); }
+            25% { clip: rect(34px, 9999px, 55px, 0); }
+            30% { clip: rect(86px, 9999px, 73px, 0); }
+            35% { clip: rect(20px, 9999px, 20px, 0); }
+            40% { clip: rect(26px, 9999px, 60px, 0); }
+            45% { clip: rect(25px, 9999px, 66px, 0); }
+            50% { clip: rect(57px, 9999px, 98px, 0); }
+            55% { clip: rect(5px, 9999px, 46px, 0); }
+            60% { clip: rect(82px, 9999px, 31px, 0); }
+            65% { clip: rect(54px, 9999px, 27px, 0); }
+            70% { clip: rect(28px, 9999px, 99px, 0); }
+            75% { clip: rect(45px, 9999px, 69px, 0); }
+            80% { clip: rect(23px, 9999px, 85px, 0); }
+            85% { clip: rect(54px, 9999px, 84px, 0); }
+            90% { clip: rect(45px, 9999px, 47px, 0); }
+            95% { clip: rect(37px, 9999px, 20px, 0); }
+            100% { clip: rect(73px, 9999px, 99px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(52px, 9999px, 74px, 0); }
+            10% { clip: rect(79px, 9999px, 85px, 0); }
+            15% { clip: rect(75px, 9999px, 5px, 0); }
+            20% { clip: rect(67px, 9999px, 61px, 0); }
+            25% { clip: rect(14px, 9999px, 79px, 0); }
+            30% { clip: rect(26px, 9999px, 100px, 0); }
+            35% { clip: rect(89px, 9999px, 37px, 0); }
+            40% { clip: rect(26px, 9999px, 16px, 0); }
+            45% { clip: rect(73px, 9999px, 27px, 0); }
+            50% { clip: rect(57px, 9999px, 43px, 0); }
+            55% { clip: rect(74px, 9999px, 93px, 0); }
+            60% { clip: rect(67px, 9999px, 79px, 0); }
+            65% { clip: rect(62px, 9999px, 52px, 0); }
+            70% { clip: rect(0px, 9999px, 73px, 0); }
+            75% { clip: rect(76px, 9999px, 62px, 0); }
+            80% { clip: rect(46px, 9999px, 48px, 0); }
+            85% { clip: rect(17px, 9999px, 73px, 0); }
+            90% { clip: rect(73px, 9999px, 62px, 0); }
+            95% { clip: rect(15px, 9999px, 32px, 0); }
+            100% { clip: rect(57px, 9999px, 53px, 0); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .profile-icon {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .profile-icon i {
+                font-size: 60px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <div class="container">
+        <header>
+            <div class="profile-icon">
+                <i class="fas fa-user-secret"></i>
+            </div>
+            <h1 class="glitch" data-text="SIMON HUANG">SIMON HUANG</h1>
+            <p class="subtitle">Cyber Security Specialist & Full Stack Developer</p>
+        </header>
+
+        <div class="terminal">
+            <div class="terminal-line">
+                <span class="prompt">root@simon:</span>
+                <span class="command">whoami</span>
+            </div>
+            <div class="terminal-line">
+                <span class="prompt"></span>
+                <span class="command">Name: Simon Huang (黄家树)</span>
+            </div>
+            <div class="terminal-line">
+                <span class="prompt"></span>
+                <span class="command">DOB: 2005.04.04</span>
+            </div>
+            <div class="terminal-line">
+                <span class="prompt"></span>
+                <span class="command">Gender: Male</span>
+            </div>
+            <div class="terminal-line">
+                <span class="prompt"></span>
+                <span class="command">Status: Active</span>
+            </div>
+            <div class="terminal-line">
+                <span class="prompt"></span>
+                <span class="command">Location: Classified</span>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-id-card"></i> Personal Info</h3>
+                <ul>
+                    <li><span class="label">Full Name:</span> <span class="value">Simon Huang (黄家树)</span></li>
+                    <li><span class="label">Date of Birth:</span> <span class="value">2005.04.04</span></li>
+                    <li><span class="label">Gender:</span> <span class="value">Male</span></li>
+                    <li><span class="label">Nationality:</span> <span class="value">Chinese</span></li>
+                    <li><span class="label">Status:</span> <span class="value">Active</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-laptop-code"></i> Technical Skills</h3>
+                <ul>
+                    <li><span class="label">Languages:</span> <span class="value">Java, Python, JavaScript</span></li>
+                    <li><span class="label">Frameworks:</span> <span class="value">Spring, Vue.js, React</span></li>
+                    <li><span class="label">Databases:</span> <span class="value">MySQL, MongoDB, Redis</span></li>
+                    <li><span class="label">Tools:</span> <span class="value">Git, Docker, Linux</span></li>
+                    <li><span class="label">Security:</span> <span class="value">Penetration Testing, Network Security</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="skills">
+            <h2><i class="fas fa-chart-bar"></i> Skill Matrix</h2>
+            <div class="skill-bars">
+                <div class="skill">
+                    <div class="skill-header">
+                        <span class="skill-name">Java / Spring</span>
+                        <span class="skill-value">92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 92%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill">
+                    <div class="skill-header">
+                        <span class="skill-name">JavaScript / Vue</span>
+                        <span class="skill-value">88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 88%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill">
+                    <div class="skill-header">
+                        <span class="skill-name">Python / Data Analysis</span>
+                        <span class="skill-value">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill">
+                    <div class="skill-header">
+                        <span class="skill-name">Cyber Security</span>
+                        <span class="skill-value">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact">
+            <h2><i class="fas fa-envelope"></i> Secure Communication Channel</h2>
+            <p>For encrypted communications or collaboration opportunities:</p>
+            <a href="mailto:2265608707@qq.com" class="email-link">
+                <i class="fas fa-paper-plane"></i> 2265608707@qq.com
+            </a>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Simon Huang. All systems operational.</p>
+            <p>Unauthorized access prohibited. System monitored.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 添加矩阵雨效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const matrixRain = document.createElement('canvas');
+            matrixRain.className = 'matrix-rain';
+            document.body.appendChild(matrixRain);
+            
+            const ctx = matrixRain.getContext('2d');
+            matrixRain.width = window.innerWidth;
+            matrixRain.height = window.innerHeight;
+            
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&*";
+            const fontSize = 14;
+            const columns = matrixRain.width / fontSize;
+            
+            const drops = [];
+            for(let i = 0; i < columns; i++) {
+                drops[i] = Math.random() * matrixRain.height;
+            }
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, matrixRain.width, matrixRain.height);
+                
+                ctx.fillStyle = '#0f0';
+                ctx.font = fontSize + 'px monospace';
+                
+                for(let i = 0; i < drops.length; i++) {
+                    const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if(drops[i] * fontSize > matrixRain.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
